@@ -1,0 +1,23 @@
+aws_region         = "ap-southeast-3"
+environment        = "dev"
+cluster_name       = "paytrack"
+kubernetes_version = "1.36"
+
+vpc_id = "vpc-0123456789abcdef0"
+private_subnet_ids = [
+  "subnet-0aaaaaaaaaaaaaaaa",
+  "subnet-0bbbbbbbbbbbbbbbb",
+]
+
+endpoint_allowed_cidrs = ["10.0.0.0/16"] # e.g. VPN / bastion range
+
+cluster_admin_role_arn = "arn:aws:iam::111122223333:role/PlatformAdmin"
+
+node_instance_types = ["t3.medium"]
+node_desired_size   = 2
+node_min_size       = 2
+node_max_size       = 4
+
+tags = {
+  Owner = "platform-team"
+}
