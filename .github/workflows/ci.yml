@@ -1,0 +1,79 @@
+name: CI
+on:
+    pull_request:
+        paths:
+            - "infra/**"
+            - "k8s/**"
+            - ".github/workflows/**"
+
+permissions:
+    contents: read
+concurrency:
+    group: CI-${{ github.ref }}
+    cancel-in-progress: true
+
+env:
+    TF_IN_AUTOMATION: "true"
+
+jobs:
+    terraform:
+        name: Terraform fmt + validate
+        runs-on: ubuntu-latest
+        defaults:
+            run:
+                working-directory: infra
+        steps:
+            - uses: actions/checkout@v6
+              with:
+                  persist-credentials: false
+
+            - uses: hashicorp/setup-terraform@v4
+              with:
+                  terraform_version: 1.16.5
+
+            - name: Terraform fmt
+              run: terraform fmt -check -recursive -diff
+
+            - name: Terraform init
+              run: terraform init -backend=false -input=false
+
+            - name: terraform validate
+              run: terraform validate
+
+    kubernetes:
+        name: Kubernetes check
+        runs-on: ubuntu-latest
+        env:
+            KUBECONFORM_VERSION: v0.8.0
+        steps:
+            - uses: actions/checkout@v6
+              with:
+                  persist-credentials: false
+
+            - name: Install kubeconform
+              run: |
+                  curl -sSfL -o kc.tgz \
+                      "https://github.com/yannh/kubeconform/releases/download/${KUBECONFORM_VERSION}/kubeconform-linux-amd64.tar.gz"
+                  tar xzf kc.tgz kubeconform
+                  sudo mv kubeconform /usr/local/bin
+
+            - name: kubeconform
+              run: kubeconform -strict -summary -output pretty k8s/
+
+    security:
+        name: IaC security scan
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v6
+              with:
+                  persist-credentials: false
+
+            - uses: actions/setup-python@v6
+              with:
+                  python-version: "3.13"
+
+            - name: Install Checkov
+              run: pip install checkov==3.4.14
+
+            - name: Checkov
+              run: checkov -d . --framework terraform kubernetes github_actions --compact --quiet
