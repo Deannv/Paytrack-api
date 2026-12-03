@@ -4,6 +4,7 @@ metadata:
   name: paytrack-api-config
   labels:
     app.kubernetes.io/name: paytrack-api
+  namespace: paytrack
 data:
   APP_ENV: "dev"
   LOG_LEVEL: "info"

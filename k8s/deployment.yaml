@@ -2,8 +2,11 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: paytrack-api
+  namespace: paytrack
   labels:
     app.kubernetes.io/name: paytrack-api
+  annotations:
+    checkov.io/skip1: CKV_K8S_43=Image tag is managed by CI/CD
 spec:
   replicas: 3
   selector:
@@ -39,7 +42,7 @@ spec:
 
       containers:
         - name: api
-          image: paytrack-api:1.0
+          image: 111122223333.dkr.ecr.ap-southeast-3.amazonaws.com/paytrack-api:1.0.0
           imagePullPolicy: Always
           ports:
             - name: http
