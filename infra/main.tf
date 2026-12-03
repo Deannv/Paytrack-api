@@ -6,6 +6,9 @@ data "aws_partition" "current" {}
 data "aws_caller_identity" "current" {}
 
 data "aws_iam_policy_document" "kms" {
+  #checkov:skip=CKV_AWS_111:Key policy; "*" only to this key.
+  #checkov:skip=CKV_AWS_356:Key policy; "*" only to this key.
+  #checkov:skip=CKV_AWS_109:Key policy; admin is limited to this 
   statement {
     sid       = "AccountAdmin"
     actions   = ["kms:*"]
@@ -32,6 +35,7 @@ resource "aws_kms_alias" "eks" {
 # Control plane
 
 resource "aws_eks_cluster" "this" {
+  #checkov:skip=CKV_AWS_339:1.36 is in EKS standard support per AWS docs.
   name     = local.name
   version  = var.kubernetes_version
   role_arn = aws_iam_role.cluster.arn
