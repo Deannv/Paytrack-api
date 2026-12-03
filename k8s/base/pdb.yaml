@@ -5,5 +5,5 @@ metadata:
 spec:
   minAvailable: 1
   selector:
-    matchLables:
+    matchLabels:
       app.kubernetes.io/name: paytrack-api
