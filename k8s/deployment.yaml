@@ -5,6 +5,8 @@ metadata:
   namespace: paytrack
   labels:
     app.kubernetes.io/name: paytrack-api
+  annotations:
+    checkov.io/skip1: CKV_K8S_43=Image tag is managed by CI/CD
 spec:
   replicas: 3
   selector:
