@@ -13,7 +13,7 @@
 - S3 state bucket tersedia untuk Terraform
 3. Validasi
 - Menggunakan kubeconform untuk kubernetes
-- Checkov untuk infra dan k8s
+- Checkov untuk infra dan k8s, beberapa scan harus dilewatkan karena tidak ada cloud dan aplikasi asli yang dapat dicoba.
 - CI hanya untuk cek format, validasi syntax dan security scan.
 4. AI tools
 - AI digunakan untuk research versi package yang diimplementasikan
