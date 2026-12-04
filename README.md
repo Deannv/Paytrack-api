@@ -18,3 +18,4 @@
 4. AI tools
 - AI digunakan untuk research versi package yang diimplementasikan
 - AI digunakan untuk menemukan syntax atau template pada dokumentasi resmi, menghemat waktu.
+- AI digunakan untuk membuat aplikasi (Go).

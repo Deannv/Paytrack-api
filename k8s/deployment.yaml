@@ -7,6 +7,7 @@ metadata:
     app.kubernetes.io/name: paytrack-api
   annotations:
     checkov.io/skip1: CKV_K8S_43=Image tag is managed by CI/CD
+    checkov.io/skip2: CKV_K8S_15=Image is in local for demo
 spec:
   replicas: 3
   selector:
@@ -42,8 +43,8 @@ spec:
 
       containers:
         - name: api
-          image: 111122223333.dkr.ecr.ap-southeast-3.amazonaws.com/paytrack-api:1.0.0
-          imagePullPolicy: Always
+          image: paytrack-api:1.0.0
+          imagePullPolicy: IfNotPresent
           ports:
             - name: http
               containerPort: 8080
