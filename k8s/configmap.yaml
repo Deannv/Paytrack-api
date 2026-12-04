@@ -7,4 +7,6 @@ metadata:
   namespace: paytrack
 data:
   APP_ENV: "dev"
-  LOG_LEVEL: "info"
+  APP_VERSION: "1.0.0"
+  PORT: "8080"
+  FAILURE_RATE: "0"
