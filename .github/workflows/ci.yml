@@ -61,7 +61,7 @@ jobs:
               run: kubeconform -strict -summary -output pretty k8s/
 
     security:
-        name: IaC security scan
+        name: Security scan
         runs-on: ubuntu-latest
         steps:
             - uses: actions/checkout@v6
