@@ -2,6 +2,7 @@ name: CI
 on:
     pull_request:
         paths:
+            - "app/**"
             - "infra/**"
             - "k8s/**"
             - ".github/workflows/**"
